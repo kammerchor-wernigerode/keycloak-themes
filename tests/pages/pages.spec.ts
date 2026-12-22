@@ -138,6 +138,24 @@ for (const locale of ["de", "en"]) {
     });
 }
 
+for (const query of [
+    "page=login-recovery-authn-code-config.ftl",
+    "theme=account&page=totp.ftl"
+]) {
+    for (const width of [320, 390, 832, 1440]) {
+        test(`breaks no word in the title of ${query} at ${width} px`, async ({
+            page
+        }) => {
+            await page.setViewportSize({ width, height: 844 });
+            await open(page, query);
+
+            const title = page.locator("#kc-page-title, .content-area h2");
+            await expect(title).toHaveCount(1);
+            expect(await title.evaluateAll(brokenWords)).toEqual([]);
+        });
+    }
+}
+
 for (const { name, query, columns } of tables) {
     for (const width of [320, 390, 630, 1440]) {
         for (const locale of ["de", "en"]) {

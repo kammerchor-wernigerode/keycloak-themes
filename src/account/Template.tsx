@@ -8,6 +8,7 @@ import type { TemplateProps } from "keycloakify/account/TemplateProps";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { cardClassName } from "@/components/ui/card";
+import { fitLongestWord } from "@/components/fitLongestWord";
 import { LanguageList } from "@/components/LanguageList";
 import { Logo } from "@/components/Logo";
 import { labelTableCells } from "./labelTableCells";
@@ -53,6 +54,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     useLayoutEffect(() => labelTableCells(document));
 
     useLayoutEffect(() => connectFederatedIdentityLabels());
+
+    useLayoutEffect(() => document.querySelectorAll<HTMLElement>(".content-area h2").forEach(fitLongestWord));
 
     useSetClassName({
         qualifiedName: "html",

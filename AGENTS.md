@@ -25,6 +25,7 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 
 - `src/login/Template.tsx` and `src/account/Template.tsx` render the page frame of each theme.
 - `src/index.css` lays out every row of an account table as a grid. `src/account/labelTableCells.ts` gives these tables explicit ARIA roles, because the grid drops their native semantics. If a table has one heading per column, it also copies each heading to its cells, and the heading row is visually hidden.
+- `src/components/fitLongestWord.ts` measures the longest word in a title. `src/index.css` shrinks the font size of the title down to `--title-size-min` until that word fits on one line.
 - `src/login/KcPage.tsx` and `src/account/KcPage.tsx` map Keycloak's class keys to Tailwind classes. Keycloakify's own page components render every page that is not listed there by name.
 - `src/components/ui/` holds the form components. They follow shadcn/ui naming and use native form elements.
 - `src/index.css` defines the design tokens for light and dark as CSS custom properties.

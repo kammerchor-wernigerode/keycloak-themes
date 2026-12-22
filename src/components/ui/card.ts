@@ -2,15 +2,15 @@ export const cardClassName =
     "grid grid-cols-[minmax(0,1fr)] gap-(--stack) rounded-[3px] border-3 border-frame bg-card p-(--card-pad) text-card-foreground";
 
 export const cardHeaderClassName = [
-    "grid gap-2",
+    "@container grid grid-cols-[minmax(0,1fr)] gap-2",
     "after:mt-3 after:-me-(--card-pad) after:h-[3px] after:w-[calc(100%+2*var(--card-pad))] after:justify-self-end",
     "split:after:w-[calc((100%+var(--card-pad))*0.62)]",
     "after:bg-frame after:content-[''] forced-colors:after:bg-[CanvasText]"
 ].join(" ");
 
 export const cardTitleClassName = [
-    "font-serif text-(length:--title-size) leading-[1.1] font-medium tracking-[-0.01em] hyphens-manual [overflow-wrap:anywhere]",
-    "data-long:text-[1.75rem]"
+    "font-serif leading-[1.1] font-medium tracking-[-0.01em] hyphens-manual [overflow-wrap:anywhere]",
+    "data-long:[--title-size:1.75rem]"
 ].join(" ");
 
 export const cardFooterClassName = [
