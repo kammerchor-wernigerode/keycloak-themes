@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "cn";
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { getKcClsx } from "keycloakify/account/lib/kcClsx";
@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cardClassName } from "@/components/ui/card";
 import { LanguageList } from "@/components/LanguageList";
 import { Logo } from "@/components/Logo";
+import { labelTableCells } from "./labelTableCells";
 import type { I18n } from "./i18n";
 import type { KcContext } from "./KcContext";
 
@@ -48,6 +49,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
         document.body.style.setProperty("--label-remove", JSON.stringify(removeLabel));
         document.querySelectorAll("button:has(> .pficon-delete)").forEach(button => button.setAttribute("aria-label", removeLabel));
     });
+
+    useLayoutEffect(() => labelTableCells(document));
 
     useSetClassName({
         qualifiedName: "html",

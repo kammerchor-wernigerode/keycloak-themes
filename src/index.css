@@ -387,6 +387,10 @@
         font-weight: 600;
     }
 
+    .content-area {
+        container-type: inline-size;
+    }
+
     .content-area h2 {
         display: grid;
         font-family: var(--font-serif);
@@ -477,7 +481,7 @@
         vertical-align: top;
     }
 
-    @media (max-width: 40rem) {
+    @container (width < 35rem) {
         .content-area :is(th, td) {
             padding-right: 0.5rem;
             overflow-wrap: anywhere;
@@ -487,6 +491,46 @@
     .content-area thead :is(th, td) {
         color: var(--muted-foreground);
         font-weight: 600;
+    }
+
+    @container (width < 35rem) {
+        .content-area table:has([data-label]) {
+            :is(tbody, tr, td) {
+                display: block;
+            }
+
+            thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            tr {
+                padding-block: 0.625rem;
+                border-bottom: 1.5px solid var(--border);
+            }
+
+            td {
+                padding: 0;
+                border: 0;
+                overflow-wrap: anywhere;
+            }
+
+            td:not(:empty) {
+                padding-block: 0.375rem;
+            }
+
+            td:not(:empty)::before {
+                content: attr(data-label);
+                content: attr(data-label) / "";
+                display: block;
+                color: var(--muted-foreground);
+                font-weight: 600;
+            }
+        }
     }
 
     :is(#kc-content, .content-area) :is(.btn, .pf-c-button) {

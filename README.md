@@ -45,11 +45,11 @@ After a change to the theme, rebuild the JAR and run `docker compose restart key
 
 ## Test
 
-| Command              | What it checks                                                                                                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm test`           | Licence check logic, German texts, one-time code helper                                                                                                                                                      |
-| `npm run test:pages` | The mocked pages listed in `tests/pages/pages.spec.ts` in German and English: no script errors, no axe violations, no sideways scrolling at 320 px. On Linux it also compares screenshots with the baselines |
-| `npm run test:e2e`   | Sign-in, wrong password, one-time code, passkey, language switch, account page and reset e-mail against the running Keycloak                                                                                 |
+| Command              | What it checks                                                                                                                                                                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`           | Licence check logic, German texts, one-time code helper                                                                                                                                                                                                                                                |
+| `npm run test:pages` | The mocked pages listed in `tests/pages/pages.spec.ts` in German and English: no script errors, no axe violations, no sideways scrolling at 320 px. The tables of the account pages break no word on narrow cards and keep their table roles. On Linux it also compares screenshots with the baselines |
+| `npm run test:e2e`   | Sign-in, wrong password, one-time code, passkey, language switch, account page and reset e-mail against the running Keycloak                                                                                                                                                                           |
 
 `npm run test:e2e` reads `KEYCLOAK_URL` and `MAILPIT_URL` if Keycloak and Mailpit do not use the default ports. Keycloak accepts a one-time code only once, so wait 30 seconds before you run the suite again.
 

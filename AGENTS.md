@@ -23,6 +23,7 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 ## Layout
 
 - `src/login/Template.tsx` and `src/account/Template.tsx` render the page frame of each theme.
+- `src/account/labelTableCells.ts` gives account tables with one heading per column explicit ARIA roles and copies each heading to its cells. `src/index.css` needs both to stack the rows on narrow cards.
 - `src/login/KcPage.tsx` and `src/account/KcPage.tsx` map Keycloak's class keys to Tailwind classes. Keycloakify's own page components render every page that is not listed there by name.
 - `src/components/ui/` holds the form components. They follow shadcn/ui naming and use native form elements.
 - `src/index.css` defines the design tokens for light and dark as CSS custom properties.
