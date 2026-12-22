@@ -11,6 +11,7 @@ const pages = [
     { name: "reset-password", query: "page=login-reset-password.ftl" },
     { name: "update-password", query: "page=login-update-password.ftl" },
     { name: "register", query: "page=register.ftl" },
+    { name: "register-checkboxes", query: "page=register.ftl&state=checkboxes" },
     { name: "verify-email", query: "page=login-verify-email.ftl" },
     { name: "logout-confirm", query: "page=logout-confirm.ftl" },
     { name: "error", query: "page=error.ftl" },
@@ -136,6 +137,24 @@ for (const locale of ["de", "en"]) {
 
         await expect(page.locator("#kc-content-wrapper")).not.toContainText("@");
     });
+}
+
+for (const query of [
+    "page=login-recovery-authn-code-config.ftl",
+    "theme=account&page=totp.ftl"
+]) {
+    for (const width of [320, 390, 832, 1440]) {
+        test(`breaks no word in the title of ${query} at ${width} px`, async ({
+            page
+        }) => {
+            await page.setViewportSize({ width, height: 844 });
+            await open(page, query);
+
+            const title = page.locator("#kc-page-title, .content-area h2");
+            await expect(title).toHaveCount(1);
+            expect(await title.evaluateAll(brokenWords)).toEqual([]);
+        });
+    }
 }
 
 for (const { name, query, columns } of tables) {

@@ -4,6 +4,7 @@ import type { KcContext } from "./KcContext";
 import { useI18n } from "./i18n";
 import DefaultPage from "keycloakify/login/DefaultPage";
 import Template from "./Template";
+import { alertVariants } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import {
     formItemClassName,
@@ -70,6 +71,9 @@ const classes = {
     kcFormPasswordVisibilityIconHide: "hidden",
     kcFormSettingClass: formSettingsClassName,
     kcFormButtonsClass: "grid basis-full gap-3",
+    kcCheckboxInputClass: "kcCheckInputClass",
+    kcInputClassCheckboxInput: "kcCheckInputClass",
+    kcRecoveryCodesWarning: `${alertVariants({ variant: "warning" })} gap-y-1 *:col-start-2`,
     kcRecoveryCodesActions: "flex flex-wrap gap-x-6 gap-y-3",
     kcButtonPrimaryClass: buttonVariants({ variant: "default" }),
     kcButtonDefaultClass: buttonVariants({ variant: "outline" }),

@@ -9,6 +9,7 @@ import { Alert, AlertTitle } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { cardClassName, cardFooterClassName, cardHeaderClassName, cardTitleClassName } from "@/components/ui/card";
 import { Formation } from "@/components/Formation";
+import { fitLongestWord } from "@/components/fitLongestWord";
 import { LanguageList } from "@/components/LanguageList";
 import { Logo } from "@/components/Logo";
 import type { I18n } from "./i18n";
@@ -53,7 +54,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     const titleRef = useRef<HTMLHeadingElement>(null);
 
-    useLayoutEffect(() => markLongTitle(titleRef.current));
+    useLayoutEffect(() => fitTitle(titleRef.current));
 
     useSetClassName({
         qualifiedName: "html",
@@ -191,8 +192,10 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     );
 }
 
-function markLongTitle(title: HTMLHeadingElement | null) {
-    title?.toggleAttribute("data-long", (title.textContent ?? "").length > LONG_TITLE_LENGTH);
+function fitTitle(title: HTMLHeadingElement | null) {
+    if (title === null) return;
+    title.toggleAttribute("data-long", (title.textContent ?? "").length > LONG_TITLE_LENGTH);
+    fitLongestWord(title);
 }
 
 function toPlainText(html: string) {
