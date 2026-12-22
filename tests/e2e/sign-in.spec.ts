@@ -80,6 +80,7 @@ test("sends a German reset mail whose link lets the member set a new password", 
     page,
     request
 }) => {
+    const membersMail = `${mailpitUrl}/api/v1/search?query=${encodeURIComponent(`to:${member.email}`)}`;
     await request.delete(`${mailpitUrl}/api/v1/messages`);
     await page.goto(accountPath);
     await page.locator("a[href*='reset-credentials']").click();
@@ -88,16 +89,12 @@ test("sends a German reset mail whose link lets the member set a new password", 
 
     const mail = await expect
         .poll(async () => {
-            const inbox = await (
-                await request.get(`${mailpitUrl}/api/v1/messages`)
-            ).json();
+            const inbox = await (await request.get(membersMail)).json();
             return inbox.messages[0];
         })
         .toBeTruthy()
         .then(async () => {
-            const inbox = await (
-                await request.get(`${mailpitUrl}/api/v1/messages`)
-            ).json();
+            const inbox = await (await request.get(membersMail)).json();
             return (
                 await request.get(`${mailpitUrl}/api/v1/message/${inbox.messages[0].ID}`)
             ).json();
