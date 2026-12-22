@@ -24,6 +24,49 @@ export const mockStates: Record<string, object> = {
     configured: {
         totp: { enabled: true, otpCredentials: [{ id: "1", userLabel: "Smartphone" }] }
     },
+    "two-devices": {
+        totp: {
+            enabled: true,
+            otpCredentials: [
+                { id: "3f1c9a52-7d0e-4b8a-9c41-6e2f5a7b8d10", userLabel: "Smartphone" },
+                { id: "b82e4d67-15fa-4c39-8e07-d94a3c6f1b25", userLabel: "Tablet" }
+            ]
+        }
+    },
+    empty: {
+        sessions: { sessions: [] },
+        applications: { applications: [] },
+        log: { events: [] }
+    },
+    "long-values": {
+        sessions: {
+            sessions: [
+                {
+                    ipAddress: "2001:0db8:85a3:08d3:1319:8a2e:0370:7344",
+                    started: "2026-03-12T18:04:11Z",
+                    lastAccess: "2026-03-12T19:32:47Z",
+                    expires: "2026-03-13T04:04:11Z",
+                    clients: ["security-admin-console"]
+                }
+            ]
+        },
+        log: {
+            events: [
+                {
+                    date: "2026-03-12T18:04:11",
+                    event: "LOGIN",
+                    ipAddress: "2001:0db8:85a3:08d3:1319:8a2e:0370:7344",
+                    client: "security-admin-console",
+                    details: [
+                        {
+                            key: "redirect_uri",
+                            value: "https://sso.example.org/realms/kcw/account/sessions?referrer=mitgliederbereich"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
     error: {
         message: { type: "error", summary: "Ungültiger Benutzername oder Passwort." },
         messagesPerField: fieldErrors({

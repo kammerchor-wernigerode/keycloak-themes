@@ -23,15 +23,48 @@ const pages = [
         name: "account-totp-configured",
         query: "theme=account&page=totp.ftl&state=configured"
     },
+    {
+        name: "account-totp-two-devices",
+        query: "theme=account&page=totp.ftl&state=two-devices"
+    },
     { name: "account-sessions", query: "theme=account&page=sessions.ftl" },
+    {
+        name: "account-sessions-long-values",
+        query: "theme=account&page=sessions.ftl&state=long-values"
+    },
     { name: "account-applications", query: "theme=account&page=applications.ftl" },
+    {
+        name: "account-applications-empty",
+        query: "theme=account&page=applications.ftl&state=empty"
+    },
     { name: "account-log", query: "theme=account&page=log.ftl" },
+    {
+        name: "account-log-long-values",
+        query: "theme=account&page=log.ftl&state=long-values"
+    },
     {
         name: "account-federated-identity",
         query: "theme=account&page=federatedIdentity.ftl"
     }
 ];
-const recordTables = ["sessions", "applications", "log"];
+const tables = [
+    { name: "sessions", query: "page=sessions.ftl", columns: 5 },
+    { name: "applications", query: "page=applications.ftl", columns: 5 },
+    { name: "log", query: "page=log.ftl", columns: 5 },
+    { name: "empty sessions", query: "page=sessions.ftl&state=empty", columns: 5 },
+    {
+        name: "empty applications",
+        query: "page=applications.ftl&state=empty",
+        columns: 5
+    },
+    { name: "empty log", query: "page=log.ftl&state=empty", columns: 5 },
+    { name: "one device", query: "page=totp.ftl&state=configured", columns: 1 },
+    { name: "two devices", query: "page=totp.ftl&state=two-devices", columns: 1 }
+];
+const tablesWithLongValues = [
+    { name: "long sessions", query: "page=sessions.ftl&state=long-values" },
+    { name: "long log", query: "page=log.ftl&state=long-values" }
+];
 /** Keycloak's own pages set positive tabindex values and skip heading levels. The theme cannot change that markup. */
 const keycloakOwnedRules = ["tabindex", "heading-order"];
 const views = [
@@ -105,38 +138,57 @@ for (const locale of ["de", "en"]) {
     });
 }
 
-for (const table of recordTables) {
-    const query = `theme=account&page=${table}.ftl`;
-
-    for (const width of [320, 390, 630]) {
+for (const { name, query, columns } of tables) {
+    for (const width of [320, 390, 630, 1440]) {
         for (const locale of ["de", "en"]) {
-            test(`breaks no word in the ${table} table at ${width} px in ${locale}`, async ({
+            test(`breaks no word in the ${name} table at ${width} px in ${locale}`, async ({
                 page
             }) => {
                 await page.setViewportSize({ width, height: 844 });
-                await open(page, `${query}&locale=${locale}`);
+                await open(page, `theme=account&${query}&locale=${locale}`);
 
-                const cells = page.locator("tbody td");
+                const cells = page.locator(":is(th, td)");
                 await cells.evaluateAll(renderLabelsAsText);
                 expect(await cells.evaluateAll(brokenWords)).toEqual([]);
             });
         }
     }
 
-    test(`exposes the ${table} table to assistive technology at 320 px`, async ({
-        page
-    }) => {
-        await page.setViewportSize({ width: 320, height: 640 });
-        await open(page, query);
+    test(`exposes the ${name} table to assistive technology`, async ({ page }) => {
+        await open(page, `theme=account&${query}`);
 
         const roles = await exposedRoles(page);
-        const rowCount = await page.locator("tbody tr").count();
         const count = (role: string) => roles.filter(exposed => exposed === role).length;
         expect(count("table")).toBe(1);
-        expect(count("row")).toBe(rowCount + 1);
-        expect(count("columnheader")).toBe(5);
-        expect(count("cell")).toBe(rowCount * 5);
+        expect(count("row")).toBe(await page.locator("tr").count());
+        expect(count("columnheader")).toBe(columns);
+        expect(count("cell")).toBe(await page.locator("tbody td").count());
     });
+}
+
+for (const { name, query } of [...tables, ...tablesWithLongValues]) {
+    for (const width of [320, 390, 900, 1440]) {
+        test(`keeps the ${name} table inside the card padding at ${width} px`, async ({
+            page
+        }) => {
+            await page.setViewportSize({ width, height: 844 });
+            await open(page, `theme=account&${query}`);
+
+            const overflow = await page.locator("main").evaluate(card => {
+                const contentEnd =
+                    card.getBoundingClientRect().left +
+                    card.clientLeft +
+                    card.clientWidth -
+                    parseFloat(getComputedStyle(card).paddingRight);
+                const range = document.createRange();
+                range.selectNodeContents(card.querySelector("table")!);
+                return Math.max(
+                    ...[...range.getClientRects()].map(({ right }) => right - contentEnd)
+                );
+            });
+            expect(overflow).toBeLessThanOrEqual(0.5);
+        });
+    }
 }
 
 for (const { name, query } of pages) {
