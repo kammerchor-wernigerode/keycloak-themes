@@ -11,6 +11,7 @@ const pages = [
     { name: "reset-password", query: "page=login-reset-password.ftl" },
     { name: "update-password", query: "page=login-update-password.ftl" },
     { name: "register", query: "page=register.ftl" },
+    { name: "register-checkboxes", query: "page=register.ftl&state=checkboxes" },
     { name: "verify-email", query: "page=login-verify-email.ftl" },
     { name: "logout-confirm", query: "page=logout-confirm.ftl" },
     { name: "error", query: "page=error.ftl" },

@@ -71,6 +71,8 @@ const classes = {
     kcFormPasswordVisibilityIconHide: "hidden",
     kcFormSettingClass: formSettingsClassName,
     kcFormButtonsClass: "grid basis-full gap-3",
+    kcCheckboxInputClass: "kcCheckInputClass",
+    kcInputClassCheckboxInput: "kcCheckInputClass",
     kcRecoveryCodesWarning: `${alertVariants({ variant: "warning" })} gap-y-1 *:col-start-2`,
     kcRecoveryCodesActions: "flex flex-wrap gap-x-6 gap-y-3",
     kcButtonPrimaryClass: buttonVariants({ variant: "default" }),

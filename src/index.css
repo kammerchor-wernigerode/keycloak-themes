@@ -591,9 +591,15 @@
         font-style: normal;
     }
 
-    .kcCheckInputClass {
-        float: inline-start;
-        margin-inline-end: 0.75rem;
+    :has(> .kcCheckInputClass) {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+    }
+
+    .kcCheckInputClass:enabled + label {
+        cursor: pointer;
     }
 
     .pf-c-alert__icon {

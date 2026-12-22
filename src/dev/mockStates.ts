@@ -83,6 +83,21 @@ export const mockStates: Record<string, object> = {
             "password-confirm": "Passwörter sind nicht identisch."
         })
     },
+    checkboxes: {
+        termsAcceptanceRequired: true,
+        profile: {
+            attributesByName: {
+                stimmlage: {
+                    name: "stimmlage",
+                    displayName: "Stimmlage",
+                    required: false,
+                    readOnly: false,
+                    annotations: { inputType: "multiselect-checkboxes" },
+                    validators: { options: { options: ["Sopran", "Alt", "Tenor"] } }
+                }
+            }
+        }
+    },
     passkey: {
         enableWebAuthnConditionalUI: true
     },
