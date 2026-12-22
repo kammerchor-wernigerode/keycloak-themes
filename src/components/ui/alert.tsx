@@ -55,4 +55,4 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"span">) {
     );
 }
 
-export { Alert, AlertTitle };
+export { Alert, AlertTitle, alertVariants };

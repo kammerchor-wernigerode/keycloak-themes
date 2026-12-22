@@ -596,6 +596,14 @@
         margin-inline-end: 0.75rem;
     }
 
+    .pf-c-alert__icon {
+        display: none;
+    }
+
+    .pf-c-alert__title {
+        font-weight: 600;
+    }
+
     .pf-screen-reader {
         position: absolute;
         width: 1px;
