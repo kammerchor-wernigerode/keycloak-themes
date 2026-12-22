@@ -24,6 +24,6 @@ services:
             retries: 40
 
     mailpit:
-        image: axllent/mailpit:v1.29
+        image: axllent/mailpit:v1.35
         ports:
             - "${MAILPIT_PORT:-8025}:8025"
