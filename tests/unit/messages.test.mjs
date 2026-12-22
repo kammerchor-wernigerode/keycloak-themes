@@ -16,16 +16,17 @@ const parseProperties = text =>
 const placeholdersOf = text =>
     [...text.matchAll(/\{\d+\}/g)].map(match => match[0]).sort();
 
-const germanOverridesOf = theme => {
+const translationsOf = theme => {
     const [, translations] = /\.withCustomTranslations\(([\s\S]*?)\)\s*\.build\(\)/.exec(
         read(`src/${theme}/i18n.ts`)
     );
-    return new Function(`return (${translations})`)().de;
+    return new Function(`return (${translations})`)();
 };
 
+const loginTranslations = translationsOf("login");
 const overrides = {
-    login: germanOverridesOf("login"),
-    account: germanOverridesOf("account"),
+    login: loginTranslations.de,
+    account: translationsOf("account").de,
     email: parseProperties(read("src/email/messages/messages_de_override.properties"))
 };
 const addressWords =
@@ -75,4 +76,15 @@ test("German e-mail overrides keep the placeholders of the original", () => {
             placeholdersOf(text).join() !== placeholdersOf(originals[key] ?? "").join()
     );
     assert.deepEqual(mismatched, []);
+});
+
+test("every locale of the dev realm has its own verify-email instruction", () => {
+    const { supportedLocales, defaultLocale } = JSON.parse(
+        read("dev/realm/kcw-realm.json")
+    );
+    const unfit = [...supportedLocales, defaultLocale].filter(locale => {
+        const text = loginTranslations[locale]?.emailVerifyInstruction1;
+        return !text || placeholdersOf(text).length > 0;
+    });
+    assert.deepEqual(unfit, []);
 });
