@@ -76,10 +76,11 @@ test("asks for a one-time code and rejects a wrong one before accepting the righ
     await expect(page.locator("#email")).toHaveValue(memberWithOneTimeCode.email);
 });
 
-test("sends a German reset mail whose link opens the new password form", async ({
+test("sends a German reset mail whose link lets the member set a new password", async ({
     page,
     request
 }) => {
+    const membersMail = `${mailpitUrl}/api/v1/search?query=${encodeURIComponent(`to:${member.email}`)}`;
     await request.delete(`${mailpitUrl}/api/v1/messages`);
     await page.goto(accountPath);
     await page.locator("a[href*='reset-credentials']").click();
@@ -88,16 +89,12 @@ test("sends a German reset mail whose link opens the new password form", async (
 
     const mail = await expect
         .poll(async () => {
-            const inbox = await (
-                await request.get(`${mailpitUrl}/api/v1/messages`)
-            ).json();
+            const inbox = await (await request.get(membersMail)).json();
             return inbox.messages[0];
         })
         .toBeTruthy()
         .then(async () => {
-            const inbox = await (
-                await request.get(`${mailpitUrl}/api/v1/messages`)
-            ).json();
+            const inbox = await (await request.get(membersMail)).json();
             return (
                 await request.get(`${mailpitUrl}/api/v1/message/${inbox.messages[0].ID}`)
             ).json();
@@ -109,4 +106,10 @@ test("sends a German reset mail whose link opens the new password form", async (
 
     await page.goto(resetLink);
     await expect(page.locator("#password-new")).toBeVisible();
+    expect(await page.content()).not.toContain(member.email);
+
+    await page.locator("#password-new").fill(member.password);
+    await page.locator("#password-confirm").fill(member.password);
+    await page.locator("#kc-passwd-update-form input[type='submit']").click();
+    await expect(page.locator("#email")).toHaveValue(member.email);
 });

@@ -39,9 +39,11 @@ Keycloak listens on <http://localhost:8080> and imports the realm `kcw` with the
 | --------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------- |
 | `clara@kammerchor-wernigerode.example`  | `clara`  | Signs in with a password                                                                                    |
 | `robert@kammerchor-wernigerode.example` | `robert` | Also needs a one-time code. Add the Base32 secret `NNRXOLLEMV3C25DPORYC243FMNZGK5A` to an authenticator app |
+| `paula@kammerchor-wernigerode.example`  | `paula`  | Has to verify a private e-mail address after sign-in                                                        |
+| `lena@kammerchor-wernigerode.example`   | `lena`   | Has to set a new password after sign-in                                                                     |
 | `admin`                                 | `admin`  | Keycloak administrator of the `master` realm                                                                |
 
-After a change to the theme, rebuild the JAR and run `docker compose restart keycloak`.
+After a change to the theme, rebuild the JAR and run `docker compose restart keycloak`. After a change to the realm, or to reset the test users, run `docker compose up --force-recreate --wait`.
 
 ## Test
 
@@ -49,9 +51,9 @@ After a change to the theme, rebuild the JAR and run `docker compose restart key
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `npm test`           | Licence check and SBOM logic, German texts, one-time code helper                                                                                                                                                                                                                                       |
 | `npm run test:pages` | The mocked pages listed in `tests/pages/pages.spec.ts` in German and English: no script errors, no axe violations, no sideways scrolling at 320 px. The tables of the account pages break no word on narrow cards and keep their table roles. On Linux it also compares screenshots with the baselines |
-| `npm run test:e2e`   | Sign-in, wrong password, one-time code, passkey, language switch, account page and reset e-mail against the running Keycloak                                                                                                                                                                           |
+| `npm run test:e2e`   | Sign-in, wrong password, one-time code, passkey, language switch, account page, reset e-mail and no address on the verify-email, update-password and one-time code setup pages against the running Keycloak                                                                                            |
 
-`npm run test:e2e` reads `KEYCLOAK_URL` and `MAILPIT_URL` if Keycloak and Mailpit do not use the default ports. Keycloak accepts a one-time code only once, so wait 30 seconds before you run the suite again.
+`npm run test:e2e` reads `KEYCLOAK_URL` and `MAILPIT_URL` if Keycloak and Mailpit do not use the default ports. Keycloak accepts a one-time code only once and delays a second reset e-mail to the same user, so wait 30 seconds before you run the suite again.
 
 The screenshot comparison tolerates 2 % differing pixels. It catches a broken layout, not a shifted pixel. Baselines are rendered on Linux, so on macOS the comparison is skipped. After an intended visual change run `npm run test:pages:update`. It renders new baselines in the Playwright Docker image.
 

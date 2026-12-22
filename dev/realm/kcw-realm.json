@@ -76,6 +76,23 @@
                 }
             ],
             "realmRoles": ["default-roles-kcw"]
+        },
+        {
+            "username": "lena@kammerchor-wernigerode.example",
+            "email": "lena.privat@example.org",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Lena",
+            "lastName": "Schumann",
+            "requiredActions": ["UPDATE_PASSWORD"],
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "lena",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-kcw"]
         }
     ]
 }
