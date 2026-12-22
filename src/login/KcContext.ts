@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
 import type { ExtendKcContext } from "keycloakify/login";
 import type { KcEnvName, ThemeName } from "../kc.gen";
 
@@ -7,6 +6,7 @@ export type KcContextExtension = {
     properties: Record<KcEnvName, string> & {};
 };
 
+// oxlint-disable-next-line typescript/no-empty-object-type
 export type KcContextExtensionPerPage = {};
 
 export type KcContext = ExtendKcContext<KcContextExtension, KcContextExtensionPerPage>;
