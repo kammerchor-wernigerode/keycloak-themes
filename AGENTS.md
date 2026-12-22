@@ -12,6 +12,7 @@ Use Node 26 and run `npm ci` first. `.npmrc` disables install scripts, so `npm c
 | `npm run harness`              | Production-like build of the mocked pages on port 4173             |
 | `npm run build-keycloak-theme` | Build `dist_keycloak/kcw-keycloak-theme.jar`, needs Java and Maven |
 | `npm run lint`                 | Oxlint and Oxfmt check                                             |
+| `npm run knip`                 | Report unused files, exports and dependencies                      |
 | `npm test`                     | Unit tests with the Node test runner                               |
 | `npm run test:pages`           | Playwright checks of every mocked page                             |
 | `npm run test:pages:update`    | Re-render the visual baselines in Docker                           |
