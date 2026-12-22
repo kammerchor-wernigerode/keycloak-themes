@@ -24,7 +24,8 @@ const pages = [
         query: "theme=account&page=totp.ftl&state=configured"
     },
     { name: "account-sessions", query: "theme=account&page=sessions.ftl" },
-    { name: "account-applications", query: "theme=account&page=applications.ftl" }
+    { name: "account-applications", query: "theme=account&page=applications.ftl" },
+    { name: "account-log", query: "theme=account&page=log.ftl" }
 ];
 /** Keycloak's own pages set positive tabindex values and skip heading levels. The theme cannot change that markup. */
 const keycloakOwnedRules = ["tabindex", "heading-order"];
