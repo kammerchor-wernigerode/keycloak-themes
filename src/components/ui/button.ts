@@ -1,4 +1,3 @@
-import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
@@ -45,20 +44,4 @@ function buttonVariants(props?: VariantProps<typeof buttonClasses>) {
     return cn(buttonClasses(props));
 }
 
-function Button({
-    className,
-    variant,
-    size,
-    block,
-    ...props
-}: React.ComponentProps<"button"> & VariantProps<typeof buttonClasses>) {
-    return (
-        <button
-            data-slot="button"
-            className={cn(buttonVariants({ variant, size, block }), className)}
-            {...props}
-        />
-    );
-}
-
-export { Button, buttonVariants };
+export { buttonVariants };

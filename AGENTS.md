@@ -27,7 +27,7 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 - `src/index.css` lays out every row of an account table as a grid. `src/account/labelTableCells.ts` gives these tables explicit ARIA roles, because the grid drops their native semantics. If a table has one heading per column, it also copies each heading to its cells, and the heading row is visually hidden.
 - `src/components/fitLongestWord.ts` measures the longest word in a title. `src/index.css` shrinks the font size of the title down to `--title-size-min` until that word fits on one line.
 - `src/login/KcPage.tsx` and `src/account/KcPage.tsx` map Keycloak's class keys to Tailwind classes. Keycloakify's own page components render every page that is not listed there by name.
-- `src/components/ui/` holds the form components. They follow shadcn/ui naming and use native form elements.
+- `src/components/ui/` holds the class names of the form elements and the card as well as the `Alert` component. They follow shadcn/ui naming.
 - `src/index.css` defines the design tokens for light and dark as CSS custom properties.
 - `src/login/i18n.ts` and `src/account/i18n.ts` override German texts. The overrides must stay an object literal inside the call to `withCustomTranslations`. Keycloakify reads that literal at build time and writes it into the JAR for texts Keycloak renders on the server. `src/email/messages/messages_de_override.properties` overrides e-mail texts.
 - `src/email/html/template.ftl` is the layout of every e-mail. Keycloakify manages the other files under `src/email/` and Git ignores them.

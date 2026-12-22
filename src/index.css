@@ -224,7 +224,6 @@
     }
 
     .checkbox input[type="checkbox"],
-    [data-slot="checkbox"],
     .kcCheckInputClass {
         appearance: none;
         display: grid;
@@ -239,11 +238,7 @@
         cursor: pointer;
     }
 
-    :is(
-        .checkbox input[type="checkbox"],
-        [data-slot="checkbox"],
-        .kcCheckInputClass
-    )::after {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass)::after {
         content: "";
         width: 0.875rem;
         height: 0.875rem;
@@ -252,28 +247,16 @@
         visibility: hidden;
     }
 
-    :is(
-        .checkbox input[type="checkbox"],
-        [data-slot="checkbox"],
-        .kcCheckInputClass
-    ):checked {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass):checked {
         border-color: var(--primary);
         background: var(--primary);
     }
 
-    :is(
-            .checkbox input[type="checkbox"],
-            [data-slot="checkbox"],
-            .kcCheckInputClass
-        ):checked::after {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass):checked::after {
         visibility: visible;
     }
 
-    :is(
-        .checkbox input[type="checkbox"],
-        [data-slot="checkbox"],
-        .kcCheckInputClass
-    ):disabled {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass):disabled {
         border-color: var(--border);
         cursor: not-allowed;
     }
@@ -621,21 +604,13 @@
 }
 
 @media (forced-colors: active) {
-    :is(
-        .checkbox input[type="checkbox"],
-        [data-slot="checkbox"],
-        .kcCheckInputClass
-    ):checked {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass):checked {
         forced-color-adjust: none;
         border-color: Highlight;
         background: Highlight;
     }
 
-    :is(
-            .checkbox input[type="checkbox"],
-            [data-slot="checkbox"],
-            .kcCheckInputClass
-        ):checked::after {
+    :is(.checkbox input[type="checkbox"], .kcCheckInputClass):checked::after {
         forced-color-adjust: none;
         background: HighlightText;
     }

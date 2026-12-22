@@ -6,7 +6,7 @@ import DefaultPage from "keycloakify/account/DefaultPage";
 import Template from "./Template";
 import { buttonVariants } from "@/components/ui/button";
 import { formItemClassName, formMessageClassName } from "@/components/ui/form";
-import { inputVariants } from "@/components/ui/input";
+import { inputClassName } from "@/components/ui/input";
 import { labelClassName } from "@/components/ui/label";
 
 export default function KcPage(props: { kcContext: KcContext }) {
@@ -40,6 +40,6 @@ const classes = {
     kcButtonDefaultClass: buttonVariants({ variant: "link" }),
     kcFormGroupClass: formItemClassName,
     kcLabelClass: labelClassName,
-    kcInputClass: inputVariants(),
+    kcInputClass: inputClassName,
     kcInputErrorMessageClass: formMessageClassName
 } satisfies { [key in ClassKey]?: string };

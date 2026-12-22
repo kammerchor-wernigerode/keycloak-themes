@@ -14,7 +14,7 @@ import {
 import {
     inputGroupActionClassName,
     inputGroupClassName,
-    inputVariants
+    inputClassName
 } from "@/components/ui/input";
 import { labelClassName } from "@/components/ui/label";
 import {
@@ -60,8 +60,8 @@ const classes = {
     kcBodyClass: "bg-field text-field-foreground",
     kcFormGroupClass: formItemClassName,
     kcLabelClass: labelClassName,
-    kcInputClass: inputVariants(),
-    kcTextareaClass: `${inputVariants()} py-3`,
+    kcInputClass: inputClassName,
+    kcTextareaClass: `${inputClassName} py-3`,
     kcInputErrorMessageClass: formMessageClassName,
     kcInputHelperTextBeforeClass: "text-sm text-muted-foreground",
     kcInputHelperTextAfterClass: "text-sm text-muted-foreground",
