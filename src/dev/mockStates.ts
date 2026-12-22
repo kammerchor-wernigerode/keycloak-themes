@@ -163,5 +163,8 @@ export const mockStates: Record<string, object> = {
             summary:
                 "Zum Aktivieren des Benutzerkontos muss eine Mehrfachauthentifizierung eingerichtet werden."
         }
+    },
+    "unsafe-message": {
+        message: { type: "error", summary: '<img src="javascript:alert(1)"> kaputt' }
     }
 };
