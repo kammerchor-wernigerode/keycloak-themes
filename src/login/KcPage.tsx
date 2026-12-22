@@ -70,6 +70,7 @@ const classes = {
     kcFormPasswordVisibilityIconHide: "hidden",
     kcFormSettingClass: formSettingsClassName,
     kcFormButtonsClass: "grid basis-full gap-3",
+    kcRecoveryCodesActions: "flex flex-wrap gap-x-6 gap-y-3",
     kcButtonPrimaryClass: buttonVariants({ variant: "default" }),
     kcButtonDefaultClass: buttonVariants({ variant: "outline" }),
     kcButtonSecondaryClass: buttonVariants({ variant: "outline" }),
@@ -100,7 +101,6 @@ const passkeyListClasses = {
     ...classes,
     kcFormGroupClass: "grid gap-2",
     kcFormOptionsClass: "grid gap-2",
-    kcRecoveryCodesActions: "flex flex-wrap gap-2",
     kcFormButtonsClass: "mt-4",
     kcSelectAuthListItemTitle: "font-semibold",
     kcSelectAuthListItemClass:
