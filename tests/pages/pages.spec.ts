@@ -25,7 +25,11 @@ const pages = [
     },
     { name: "account-sessions", query: "theme=account&page=sessions.ftl" },
     { name: "account-applications", query: "theme=account&page=applications.ftl" },
-    { name: "account-log", query: "theme=account&page=log.ftl" }
+    { name: "account-log", query: "theme=account&page=log.ftl" },
+    {
+        name: "account-federated-identity",
+        query: "theme=account&page=federatedIdentity.ftl"
+    }
 ];
 const recordTables = ["sessions", "applications", "log"];
 /** Keycloak's own pages set positive tabindex values and skip heading levels. The theme cannot change that markup. */

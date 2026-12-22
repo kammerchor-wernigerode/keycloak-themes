@@ -3,7 +3,8 @@ export const cardClassName =
 
 export const cardHeaderClassName = [
     "grid gap-2",
-    "after:mt-3 after:-mr-(--card-pad) after:h-[3px] after:w-[calc((100%+var(--card-pad))*0.62)] after:justify-self-end",
+    "after:mt-3 after:-me-(--card-pad) after:h-[3px] after:w-[calc(100%+2*var(--card-pad))] after:justify-self-end",
+    "split:after:w-[calc((100%+var(--card-pad))*0.62)]",
     "after:bg-frame after:content-[''] forced-colors:after:bg-[CanvasText]"
 ].join(" ");
 
@@ -14,6 +15,7 @@ export const cardTitleClassName = [
 
 export const cardFooterClassName = [
     "grid gap-3 text-muted-foreground",
-    "before:-mr-(--card-pad) before:h-[3px] before:w-[calc((100%+var(--card-pad))*0.84)] before:justify-self-end",
+    "before:-me-(--card-pad) before:h-[3px] before:w-[calc(100%+2*var(--card-pad))] before:justify-self-end",
+    "split:before:w-[calc((100%+var(--card-pad))*0.84)]",
     "before:bg-frame before:content-[''] forced-colors:before:bg-[CanvasText]"
 ].join(" ");

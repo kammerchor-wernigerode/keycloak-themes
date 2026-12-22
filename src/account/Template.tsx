@@ -52,6 +52,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     useLayoutEffect(() => labelTableCells(document));
 
+    useLayoutEffect(() => connectFederatedIdentityLabels());
+
     useSetClassName({
         qualifiedName: "html",
         className: kcClsx("kcHtmlClass")
@@ -75,7 +77,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
             <header
                 className={cn(
                     "relative bg-field text-field-foreground",
-                    "after:absolute after:right-0 after:bottom-0 after:h-[3px] after:w-[62%] after:bg-frame after:content-[''] forced-colors:after:bg-[CanvasText]"
+                    "after:absolute after:right-0 after:bottom-0 after:h-[3px] after:w-full after:bg-frame split:after:w-[62%] after:content-[''] forced-colors:after:bg-[CanvasText]"
                 )}
             >
                 <div
@@ -123,7 +125,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 )}
             >
                 <nav>
-                    <ul className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-4 split:grid-cols-1">
+                    <ul className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid-rows-[auto_1fr] items-start gap-x-4 split:grid-cols-1 split:grid-rows-none">
                         <li className="col-start-1 row-start-1">
                             <NavLink href={url.accountUrl} isCurrent={active === "account"}>
                                 {msg("account")}
@@ -132,7 +134,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                         <li className="col-start-2 row-span-2 row-start-1 split:col-start-1 split:row-span-1 split:row-start-2 split:mt-6">
                             <span
                                 id="nav-security"
-                                className="block pt-3 text-xs font-semibold text-muted-foreground split:pt-0 split:pl-7 split:text-sm"
+                                className="flex min-h-11 items-center text-xs font-semibold text-muted-foreground split:block split:min-h-0 split:pl-7 split:text-sm"
                             >
                                 {msg("accountSecuritySidebarTitle")}
                             </span>
@@ -202,6 +204,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     );
 }
 
+function connectFederatedIdentityLabels() {
+    document.querySelectorAll<HTMLLabelElement>("#federated-identities label").forEach(label => {
+        const input = label.closest(".row")?.querySelector("input.form-control");
+        if (input) input.id = label.htmlFor;
+    });
+}
+
 function NavLink(props: { href: string; isCurrent: boolean; children: ReactNode }) {
     const { href, isCurrent, children } = props;
 
@@ -210,11 +219,12 @@ function NavLink(props: { href: string; isCurrent: boolean; children: ReactNode 
             href={href}
             aria-current={isCurrent ? "page" : undefined}
             className={cn(
-                "relative flex min-h-11 items-center border-b-2 hyphens-manual [overflow-wrap:anywhere] border-input pt-2 pl-6 text-sm text-foreground no-underline hover:underline focus-visible:-outline-offset-3 split:pl-7 split:text-base",
-                "aria-[current=page]:border-b-3 aria-[current=page]:border-frame aria-[current=page]:font-bold",
-                "aria-[current=page]:before:absolute aria-[current=page]:before:bottom-[calc(1.375rem-0.5rem-0.25rem)] aria-[current=page]:before:left-0",
+                "relative flex min-h-11 items-center hyphens-manual [overflow-wrap:anywhere] ps-6 text-sm text-foreground no-underline hover:underline focus-visible:-outline-offset-3",
+                "split:border-b-2 split:border-input split:pt-2 split:ps-7 split:text-base",
+                "aria-[current=page]:font-bold split:aria-[current=page]:border-b-3 split:aria-[current=page]:border-frame",
+                "aria-[current=page]:before:absolute aria-[current=page]:before:bottom-[calc(50%-0.5rem)] aria-[current=page]:before:start-0",
                 "aria-[current=page]:before:size-4 aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-mark aria-[current=page]:before:content-['']",
-                "aria-[current=page]:before:shadow-[0_0_0_2px_var(--frame)] split:aria-[current=page]:before:left-0.5 split:aria-[current=page]:before:size-[1.125rem]",
+                "aria-[current=page]:before:shadow-[0_0_0_2px_var(--frame)] split:aria-[current=page]:before:bottom-[calc(1.375rem-0.5rem-0.25rem)] split:aria-[current=page]:before:start-0.5 split:aria-[current=page]:before:size-[1.125rem]",
                 "forced-colors:aria-[current=page]:before:bg-[CanvasText]"
             )}
         >
