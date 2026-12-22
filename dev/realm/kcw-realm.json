@@ -1,0 +1,64 @@
+{
+    "realm": "kcw",
+    "displayName": "Kammerchor Wernigerode",
+    "enabled": true,
+    "registrationAllowed": true,
+    "resetPasswordAllowed": true,
+    "rememberMe": true,
+    "loginWithEmailAllowed": true,
+    "registrationEmailAsUsername": true,
+    "internationalizationEnabled": true,
+    "supportedLocales": ["de", "en"],
+    "defaultLocale": "de",
+    "loginTheme": "kcw",
+    "accountTheme": "kcw",
+    "emailTheme": "kcw",
+    "webAuthnPolicyPasswordlessRpEntityName": "Kammerchor Wernigerode",
+    "webAuthnPolicyPasswordlessPasskeysEnabled": true,
+    "smtpServer": {
+        "host": "mailpit",
+        "port": "1025",
+        "from": "sso@kammerchor-wernigerode.example",
+        "fromDisplayName": "Kammerchor Wernigerode"
+    },
+    "users": [
+        {
+            "username": "clara@kammerchor-wernigerode.example",
+            "email": "clara@kammerchor-wernigerode.example",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Clara",
+            "lastName": "Schumann",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "clara",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": ["default-roles-kcw"]
+        },
+        {
+            "username": "robert@kammerchor-wernigerode.example",
+            "email": "robert@kammerchor-wernigerode.example",
+            "emailVerified": true,
+            "enabled": true,
+            "firstName": "Robert",
+            "lastName": "Schumann",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "robert",
+                    "temporary": false
+                },
+                {
+                    "type": "otp",
+                    "userLabel": "Smartphone",
+                    "secretData": "{\"value\": \"kcw-dev-totp-secret\"}",
+                    "credentialData": "{\"subType\": \"totp\", \"digits\": 6, \"counter\": 0, \"period\": 30, \"algorithm\": \"HmacSHA1\"}"
+                }
+            ],
+            "realmRoles": ["default-roles-kcw"]
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+name: Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            version:
+                description: Version without leading v, for example 2.1.0
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+jobs:
+    validate:
+        runs-on: ubuntu-24.04
+        steps:
+            - run: '[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+              env:
+                  VERSION: ${{ inputs.version }}
+
+    ci:
+        needs: validate
+        uses: ./.github/workflows/ci.yaml
+        with:
+            version: ${{ inputs.version }}
+
+    release:
+        needs: ci
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+            id-token: write
+            attestations: write
+        steps:
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: theme
+            - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+              with:
+                  subject-path: kcw-keycloak-theme.jar
+            - run: >
+                  gh release create "v$VERSION"
+                  kcw-keycloak-theme.jar kcw-keycloak-theme.cdx.json
+                  --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  VERSION: ${{ inputs.version }}
