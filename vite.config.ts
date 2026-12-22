@@ -21,6 +21,9 @@ export default defineConfig({
                 </#if>
                 <#if xKeycloakify.pageId == "login-update-password.ftl" && key == "username" && areSamePath(path, [])>
                     <#continue>
+                </#if>
+                <#if xKeycloakify.pageId == "login-config-totp.ftl" && key == "username" && areSamePath(path, ["totp"])>
+                    <#continue>
                 </#if>`,
             keycloakVersionTargets: {
                 "21-and-below": false,
