@@ -18,6 +18,9 @@ export default defineConfig({
                     (["email", "username", "attributes"]?seq_contains(key) && areSamePath(path, ["user"]))
                 )>
                     <#continue>
+                </#if>
+                <#if xKeycloakify.pageId == "login-update-password.ftl" && key == "username" && areSamePath(path, [])>
+                    <#continue>
                 </#if>`,
             keycloakVersionTargets: {
                 "21-and-below": false,

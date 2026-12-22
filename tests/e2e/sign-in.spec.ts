@@ -76,7 +76,7 @@ test("asks for a one-time code and rejects a wrong one before accepting the righ
     await expect(page.locator("#email")).toHaveValue(memberWithOneTimeCode.email);
 });
 
-test("sends a German reset mail whose link opens the new password form", async ({
+test("sends a German reset mail whose link lets the member set a new password", async ({
     page,
     request
 }) => {
@@ -109,4 +109,10 @@ test("sends a German reset mail whose link opens the new password form", async (
 
     await page.goto(resetLink);
     await expect(page.locator("#password-new")).toBeVisible();
+    expect(await page.content()).not.toContain(member.email);
+
+    await page.locator("#password-new").fill(member.password);
+    await page.locator("#password-confirm").fill(member.password);
+    await page.locator("#kc-passwd-update-form input[type='submit']").click();
+    await expect(page.locator("#email")).toHaveValue(member.email);
 });
