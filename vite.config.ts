@@ -13,7 +13,10 @@ export default defineConfig({
             themeName: "kcw",
             accountThemeImplementation: "Multi-Page",
             kcContextExclusionsFtl: `
-                <#if key == "email" && areSamePath(path, ["user"]) && xKeycloakify.pageId == "login-verify-email.ftl">
+                <#if xKeycloakify.pageId == "login-verify-email.ftl" && (
+                    (key == "verifyEmail" && areSamePath(path, [])) ||
+                    (["email", "username", "attributes"]?seq_contains(key) && areSamePath(path, ["user"]))
+                )>
                     <#continue>
                 </#if>`,
             keycloakVersionTargets: {

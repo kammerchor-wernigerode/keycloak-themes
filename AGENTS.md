@@ -37,7 +37,8 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 - German texts address nobody. They use neither "Du" nor "Sie". A unit test enforces this for the overrides and for every Keycloak default.
 - German texts keep Keycloak's own terms. The one exception is "App" in place of "Applikation".
 - English texts are Keycloak's defaults. Do not override them, except `emailVerifyInstruction1`, which names no address.
-- The verify-email page names no address, neither in its text nor in the `kcContext` of the generated HTML. `kcContextExclusionsFtl` in `vite.config.ts` drops `user.email` on that page.
+- The verify-email page names no address, neither in its text nor in the `kcContext` of the generated HTML. `kcContextExclusionsFtl` in `vite.config.ts` drops `verifyEmail`, `user.email`, `user.username` and `user.attributes` on that page. The username holds the address when the realm uses the e-mail as username. `tests/e2e/verify-email.spec.ts` checks the served HTML against a real Keycloak.
+- The text `emailVerifyInstruction1` is overridden for German and English only, which are the locales of the realm. A realm that enables another locale shows Keycloak's default with an empty address slot, so add an override for that locale first.
 - Every page listed in `tests/pages/pages.spec.ts` must pass axe without violations in German and English. Two rules are switched off there, because Keycloak's own markup breaks them: positive `tabindex` values and skipped heading levels. Add a page to that list when you style it.
 - A change that alters the look of a page needs new baselines from `npm run test:pages:update`. Commit them with the change.
 - GitHub Actions are pinned to commit SHAs. Keep the version comment next to each SHA.
