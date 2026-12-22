@@ -1,6 +1,3 @@
-import * as React from "react";
-import { cn } from "cn";
-
 const radioGroupItemClassName = "sr-only";
 
 const radioGroupTileClassName = [
@@ -17,40 +14,4 @@ const radioGroupTileClassName = [
     "forced-colors:[input:checked+&]:before:bg-[radial-gradient(Highlight_0_0.3rem,Canvas_0.33rem)]"
 ].join(" ");
 
-function RadioGroup({ className, ...props }: React.ComponentProps<"fieldset">) {
-    return (
-        <fieldset data-slot="radio-group" className={cn("grid", className)} {...props} />
-    );
-}
-
-function RadioGroupItem({
-    className,
-    ...props
-}: Omit<React.ComponentProps<"input">, "type">) {
-    return (
-        <input
-            type="radio"
-            data-slot="radio-group-item"
-            className={cn(radioGroupItemClassName, className)}
-            {...props}
-        />
-    );
-}
-
-function RadioGroupTile({ className, ...props }: React.ComponentProps<"label">) {
-    return (
-        <label
-            data-slot="radio-group-tile"
-            className={cn(radioGroupTileClassName, className)}
-            {...props}
-        />
-    );
-}
-
-export {
-    RadioGroup,
-    RadioGroupItem,
-    RadioGroupTile,
-    radioGroupItemClassName,
-    radioGroupTileClassName
-};
+export { radioGroupItemClassName, radioGroupTileClassName };
