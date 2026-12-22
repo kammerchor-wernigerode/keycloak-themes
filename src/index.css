@@ -387,10 +387,6 @@
         font-weight: 600;
     }
 
-    .content-area {
-        container-type: inline-size;
-    }
-
     .content-area h2 {
         display: grid;
         font-family: var(--font-serif);
@@ -479,68 +475,73 @@
     }
 
     .content-area table {
+        --column: 8rem;
+
         width: 100%;
-        border-collapse: collapse;
         font-size: 0.875rem;
     }
 
-    .content-area :is(th, td) {
-        padding: 0.75rem 1rem 0.75rem 0;
+    .content-area table:has(thead :nth-child(5)) {
+        --column: 11rem;
+    }
+
+    .content-area table :is(thead, tbody, th, td) {
+        display: block;
+    }
+
+    .content-area table tr {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--column)), 1fr));
+        column-gap: 1rem;
+        padding-block: 0.625rem;
         border-bottom: 1.5px solid var(--border);
+    }
+
+    .content-area :is(th, td) {
+        min-width: 0;
         text-align: start;
-        vertical-align: top;
+        overflow-wrap: anywhere;
     }
 
-    @container (width < 35rem) {
-        .content-area :is(th, td) {
-            padding-right: 0.5rem;
-            overflow-wrap: anywhere;
-        }
+    .content-area :is(th, td):not(:empty) {
+        padding-block: 0.375rem;
     }
 
-    .content-area thead :is(th, td) {
+    .content-area td[data-label]:empty {
+        position: absolute;
+    }
+
+    .content-area td:not([data-label]):last-child {
+        grid-column-end: -1;
+    }
+
+    .content-area td a:not([class]) {
+        align-items: flex-start;
+    }
+
+    .content-area th[colspan] {
+        grid-column: 1 / -1;
+    }
+
+    .content-area thead :is(th, td),
+    .content-area td[data-label]:not(:empty)::before {
         color: var(--muted-foreground);
         font-weight: 600;
     }
 
-    @container (width < 35rem) {
-        .content-area table:has([data-label]) {
-            :is(tbody, tr, td) {
-                display: block;
-            }
+    .content-area td[data-label]:not(:empty)::before {
+        content: attr(data-label);
+        content: attr(data-label) / "";
+        display: block;
+    }
 
-            thead {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                overflow: hidden;
-                clip-path: inset(50%);
-                white-space: nowrap;
-            }
-
-            tr {
-                padding-block: 0.625rem;
-                border-bottom: 1.5px solid var(--border);
-            }
-
-            td {
-                padding: 0;
-                border: 0;
-                overflow-wrap: anywhere;
-            }
-
-            td:not(:empty) {
-                padding-block: 0.375rem;
-            }
-
-            td:not(:empty)::before {
-                content: attr(data-label);
-                content: attr(data-label) / "";
-                display: block;
-                color: var(--muted-foreground);
-                font-weight: 600;
-            }
-        }
+    .content-area table:has([data-label]) thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     :is(#kc-content, .content-area) :is(.btn, .pf-c-button) {
