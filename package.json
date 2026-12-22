@@ -12,9 +12,13 @@
         "dev": "keycloakify sync-extensions && vite",
         "build": "keycloakify sync-extensions && tsc && vite build",
         "build-keycloak-theme": "npm run build && keycloakify build",
+        "harness": "npm run harness:build && node scripts/serve-harness.mjs",
         "lint": "eslint . && prettier . --check",
         "format": "prettier . --write",
-        "test": "node --test \"tests/unit/*.test.mjs\""
+        "test": "node --test \"tests/unit/*.test.mjs\"",
+        "test:pages": "npm run harness:build && playwright test --project=pages",
+        "harness:build": "keycloakify sync-extensions && keycloakify copy-keycloak-resources-to-public && vite build --mode harness --outDir dist_harness && cp -R public/keycloakify-dev-resources dist_harness/",
+        "test:pages:update": "npm run harness:build && docker run --rm --ipc=host -v \"$PWD\":/work -w /work -e CI=1 mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-noble npx playwright test --project=pages --update-snapshots=all"
     },
     "license": "GPL-3.0-only",
     "dependencies": {
