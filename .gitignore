@@ -1,0 +1,8 @@
+node_modules
+/dist
+/dist_harness
+/dist_keycloak
+/playwright-report
+/test-results
+/public/keycloakify-dev-resources
+.DS_Store
