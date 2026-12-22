@@ -411,6 +411,16 @@
         background: var(--frame);
     }
 
+    @media (width < 52rem) {
+        .content-area h2::after {
+            width: calc(100% + 2 * var(--card-pad));
+        }
+
+        #federated-identities {
+            margin-top: var(--stack);
+        }
+    }
+
     .content-area :where(.row, form, .form-group, #kc-form-buttons > div) {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
