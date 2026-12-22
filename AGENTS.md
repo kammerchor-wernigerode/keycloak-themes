@@ -16,7 +16,8 @@ Use Node 26 and run `npm ci` first. `.npmrc` disables install scripts, so `npm c
 | `npm run test:pages`           | Playwright checks of every mocked page                             |
 | `npm run test:pages:update`    | Re-render the visual baselines in Docker                           |
 | `npm run test:e2e`             | Playwright against a running Keycloak, see README                  |
-| `npm run licenses`             | Check runtime dependency licences against `license-policy.json`    |
+| `npm run --silent sbom`        | Print the SBOM of the JAR, see `bundled-components.json`           |
+| `npm run licenses`             | Check the licences in that SBOM against `license-policy.json`      |
 
 Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=password.ftl`, `&locale=en`, `&state=error`. Named states live in `src/dev/mockStates.ts`.
 
@@ -43,4 +44,5 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 - Every page listed in `tests/pages/pages.spec.ts` must pass axe without violations in German and English. Two rules are switched off there, because Keycloak's own markup breaks them: positive `tabindex` values and skipped heading levels. Add a page to that list when you style it.
 - A change that alters the look of a page needs new baselines from `npm run test:pages:update`. Commit them with the change.
 - GitHub Actions are pinned to commit SHAs. Keep the version comment next to each SHA.
+- `bundled-components.json` lists what Keycloakify copies into the JAR without npm knowing. Change its `keycloakify` version only after the review that README describes under "Update dependencies". `buildTools` names the dev dependencies that write their own code into the bundle.
 - New runtime dependencies need a licence listed in `license-policy.json`. Add an exception there by package name only with a reason in the commit message.

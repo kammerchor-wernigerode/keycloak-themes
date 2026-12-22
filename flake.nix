@@ -25,6 +25,7 @@
               pkgs.nodejs_26
               pkgs.jdk21_headless
               pkgs.maven
+              pkgs.unzip
               pkgs.actionlint
             ];
           };

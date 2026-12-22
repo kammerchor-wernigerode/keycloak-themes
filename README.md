@@ -8,7 +8,7 @@ A [Keycloakify](https://github.com/keycloakify/keycloakify) theme for the choir'
 2. Put the file into the `providers` directory of Keycloak and restart Keycloak.
 3. In the realm settings choose `kcw` as login theme, account theme and e-mail theme.
 
-Each release also carries a CycloneDX SBOM. Verify the build provenance of a download with the GitHub CLI.
+Each release also carries a CycloneDX SBOM. It lists every third-party component inside the JAR. Verify the build provenance of a download with the GitHub CLI.
 
 ```shell
 gh attestation verify kcw-keycloak-theme.jar --repo kammerchor-wernigerode/keycloak-themes
@@ -47,7 +47,7 @@ After a change to the theme, rebuild the JAR and run `docker compose restart key
 
 | Command              | What it checks                                                                                                                                                                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm test`           | Licence check logic, German texts, one-time code helper                                                                                                                                                                                                                                                |
+| `npm test`           | Licence check and SBOM logic, German texts, one-time code helper                                                                                                                                                                                                                                       |
 | `npm run test:pages` | The mocked pages listed in `tests/pages/pages.spec.ts` in German and English: no script errors, no axe violations, no sideways scrolling at 320 px. The tables of the account pages break no word on narrow cards and keep their table roles. On Linux it also compares screenshots with the baselines |
 | `npm run test:e2e`   | Sign-in, wrong password, one-time code, passkey, language switch, account page and reset e-mail against the running Keycloak                                                                                                                                                                           |
 
@@ -60,6 +60,14 @@ The screenshot comparison tolerates 2 % differing pixels. It catches a broken la
 Dependabot opens grouped pull requests once a week and waits seven days after a release before it proposes a version. CI builds the theme, runs all tests above including the screenshot comparison, audits the dependencies and checks their licences. A green pull request is safe to merge.
 
 A pull request that updates Playwright can shift screenshots by more than the tolerance, because Playwright ships a new browser. In that case run `npm run test:pages:update` on the branch and commit the result.
+
+Keycloakify copies Java code, fonts, stylesheets and scripts into the JAR that npm does not know about. `bundled-components.json` lists them for the Keycloakify version it names. A pull request that updates Keycloakify therefore fails in CI until someone has reviewed the list:
+
+1. Compare the bundled files of both versions, for example `npm diff --diff=keycloakify@11.16.6 --diff=keycloakify@11.16.7 --diff-name-only`. Look at `res/`, `tools/vendor/`, `src/*/i18n/messages_defaultSet/` and `src/bin/keycloakify/buildJars/`.
+2. Find the source of `res/` and of the texts. The file `scripts/shared/constants.ts` in the Keycloakify repository pins two repositories to commits. Their file `scripts/shared/downloadKeycloakDefaultTheme.overridable.ts` names the Keycloak version.
+3. Correct the versions and licences in `bundled-components.json` and set `keycloakify` to the new version.
+
+The CI job `build` also fails if the JAR contains a Maven artifact that the list lacks.
 
 ## Release
 
