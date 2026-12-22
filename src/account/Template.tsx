@@ -52,6 +52,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
     useLayoutEffect(() => labelTableCells(document));
 
+    useLayoutEffect(() => connectFederatedIdentityLabels());
+
     useSetClassName({
         qualifiedName: "html",
         className: kcClsx("kcHtmlClass")
@@ -200,6 +202,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
             </div>
         </>
     );
+}
+
+function connectFederatedIdentityLabels() {
+    document.querySelectorAll<HTMLLabelElement>("#federated-identities label").forEach(label => {
+        const input = label.closest(".row")?.querySelector("input.form-control");
+        if (input) input.id = label.htmlFor;
+    });
 }
 
 function NavLink(props: { href: string; isCurrent: boolean; children: ReactNode }) {
