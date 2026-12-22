@@ -12,6 +12,10 @@ export default defineConfig({
         keycloakify({
             themeName: "kcw",
             accountThemeImplementation: "Multi-Page",
+            kcContextExclusionsFtl: `
+                <#if key == "email" && areSamePath(path, ["user"]) && xKeycloakify.pageId == "login-verify-email.ftl">
+                    <#continue>
+                </#if>`,
             keycloakVersionTargets: {
                 "21-and-below": false,
                 "23": false,

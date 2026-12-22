@@ -36,7 +36,8 @@ Mocked pages take query parameters: `?page=login-otp.ftl`, `?theme=account&page=
 - The theme shows only text that Keycloak renders. Add no greetings, taglines or explanatory sentences.
 - German texts address nobody. They use neither "Du" nor "Sie". A unit test enforces this for the overrides and for every Keycloak default.
 - German texts keep Keycloak's own terms. The one exception is "App" in place of "Applikation".
-- English texts are Keycloak's defaults. Do not override them.
+- English texts are Keycloak's defaults. Do not override them, except `emailVerifyInstruction1`, which names no address.
+- The verify-email page names no address, neither in its text nor in the `kcContext` of the generated HTML. `kcContextExclusionsFtl` in `vite.config.ts` drops `user.email` on that page.
 - Every page listed in `tests/pages/pages.spec.ts` must pass axe without violations in German and English. Two rules are switched off there, because Keycloak's own markup breaks them: positive `tabindex` values and skipped heading levels. Add a page to that list when you style it.
 - A change that alters the look of a page needs new baselines from `npm run test:pages:update`. Commit them with the change.
 - GitHub Actions are pinned to commit SHAs. Keep the version comment next to each SHA.

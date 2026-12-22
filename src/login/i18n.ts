@@ -44,7 +44,7 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             oauth2DeviceVerificationFailedMessage:
                 "Dieses Browser-Fenster kann geschlossen und die Verbindung des Geräts erneut versucht werden.",
             emailVerifyInstruction1:
-                "Eine E-Mail mit Anweisungen zur Überprüfung der E-Mail-Adresse wurde an {0} geschickt.",
+                "Eine E-Mail mit Anweisungen zur Überprüfung der E-Mail-Adresse wurde geschickt.",
             emailVerifyInstruction2: "Kein Verifizierungscode in der E-Mail erhalten?",
             emailLinkIdp1:
                 "Eine E-Mail mit weiteren Anweisungen zum Verknüpfen des {0} Kontos {1} mit dem {2} Konto wurde versendet.",
@@ -183,8 +183,11 @@ const { useI18n, ofTypeI18n } = i18nBuilder
             confirmEmailAddressVerification:
                 "Bestätigen, dass die E-Mail-Adresse {0} gültig ist."
         },
-        // @ts-expect-error An empty English entry keeps Keycloak's defaults instead of falling back to German.
-        en: {}
+        // @ts-expect-error A partial English entry keeps Keycloak's defaults instead of falling back to German.
+        en: {
+            emailVerifyInstruction1:
+                "An email with instructions to verify your email address has been sent."
+        }
     })
     .build();
 

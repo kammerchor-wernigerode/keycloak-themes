@@ -55,6 +55,14 @@ test("keeps Keycloak's English texts when English is selected", async ({ page })
     await expect(page.locator("#kc-page-title")).toHaveText("Sign in to your account");
 });
 
+for (const locale of ["de", "en"]) {
+    test(`verify-email names no address in ${locale}`, async ({ page }) => {
+        await open(page, `page=login-verify-email.ftl&locale=${locale}`);
+
+        await expect(page.locator("#kc-content-wrapper")).not.toContainText("@");
+    });
+}
+
 for (const { name, query } of pages) {
     test.describe(name, () => {
         for (const locale of ["de", "en"]) {
