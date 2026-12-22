@@ -1,0 +1,197 @@
+{
+    "keycloakify": "11.16.7",
+    "buildTools": ["rolldown", "tailwindcss", "vite"],
+    "components": [
+        {
+            "name": "keycloak-account-v1",
+            "version": "0.7",
+            "purl": "pkg:maven/io.phasetwo.keycloak/keycloak-account-v1@0.7",
+            "description": "Java classes and templates of the Multi-Page account theme",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "keycloak-themes",
+            "version": "21.1.2",
+            "purl": "pkg:maven/org.keycloak/keycloak-themes@21.1.2",
+            "description": "Account templates, texts and resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "keycloak-themes",
+            "version": "25.0.4",
+            "purl": "pkg:maven/org.keycloak/keycloak-themes@25.0.4",
+            "description": "Login texts, scripts and resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "@patternfly/patternfly",
+            "version": "4.224.5",
+            "purl": "pkg:npm/%40patternfly/patternfly@4.224.5",
+            "description": "Stylesheet and fonts of the login resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "patternfly-icons",
+            "version": "2020.13",
+            "purl": "pkg:generic/patternfly-icons@2020.13",
+            "description": "Icon font of PatternFly 4 that Keycloak ships as lib/pficon",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "patternfly",
+            "version": "3.59.5",
+            "purl": "pkg:npm/patternfly@3.59.5",
+            "description": "Stylesheets, icons and image of the login and account resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bootstrap",
+            "version": "3.4.1",
+            "purl": "pkg:npm/bootstrap@3.4.1",
+            "description": "Part of the PatternFly 3 stylesheet, with print styles of HTML5 Boilerplate",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "normalize.css",
+            "version": "3.0.3",
+            "purl": "pkg:npm/normalize.css@3.0.3",
+            "description": "Part of the PatternFly 3 stylesheet",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "jquery",
+            "version": "3.7.1",
+            "purl": "pkg:npm/jquery@3.7.1",
+            "description": "Script of the login resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "rfc4648",
+            "version": "1.5.3",
+            "purl": "pkg:npm/rfc4648@1.5.3",
+            "description": "Script of the login resources",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "dompurify",
+            "version": "3.4.9",
+            "purl": "pkg:npm/dompurify@3.4.9",
+            "description": "Compiled into Keycloakify",
+            "licenses": [
+                {
+                    "expression": "MPL-2.0 OR Apache-2.0"
+                }
+            ]
+        },
+        {
+            "name": "font-awesome",
+            "version": "4.7.0",
+            "purl": "pkg:npm/font-awesome@4.7.0",
+            "description": "Font and styles shipped with PatternFly 3",
+            "licenses": [
+                {
+                    "expression": "OFL-1.1 AND MIT"
+                }
+            ]
+        },
+        {
+            "name": "open-sans",
+            "version": "1.10",
+            "purl": "pkg:generic/open-sans@1.10",
+            "description": "Font shipped with PatternFly 3",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "Apache-2.0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "overpass",
+            "version": "3.000",
+            "purl": "pkg:generic/overpass@3.000",
+            "description": "Font shipped with PatternFly 4",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "OFL-1.1"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "red-hat-display",
+            "version": "1.005",
+            "purl": "pkg:generic/red-hat-display@1.005",
+            "description": "Font shipped with PatternFly 4",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "OFL-1.1"
+                    }
+                }
+            ]
+        }
+    ]
+}
