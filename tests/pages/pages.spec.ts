@@ -24,8 +24,10 @@ const pages = [
         query: "theme=account&page=totp.ftl&state=configured"
     },
     { name: "account-sessions", query: "theme=account&page=sessions.ftl" },
-    { name: "account-applications", query: "theme=account&page=applications.ftl" }
+    { name: "account-applications", query: "theme=account&page=applications.ftl" },
+    { name: "account-log", query: "theme=account&page=log.ftl" }
 ];
+const recordTables = ["sessions", "applications", "log"];
 /** Keycloak's own pages set positive tabindex values and skip heading levels. The theme cannot change that markup. */
 const keycloakOwnedRules = ["tabindex", "heading-order"];
 const views = [
@@ -49,6 +51,42 @@ async function open(page: Page, query: string) {
     return problems;
 }
 
+function brokenWords(cells: Element[]) {
+    return cells.flatMap(cell => {
+        const broken: string[] = [];
+        const texts = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) {
+            const text = texts.currentNode as Text;
+            for (const { 0: word, index } of text.data.matchAll(/[^\s-]+/g)) {
+                const range = document.createRange();
+                range.setStart(text, index);
+                range.setEnd(text, index + word.length);
+                const lines = new Set([...range.getClientRects()].map(({ top }) => top));
+                if (lines.size > 1) broken.push(word);
+            }
+        }
+        return broken;
+    });
+}
+
+/** Ranges cannot measure generated content, so the labels become real text of the same style. */
+function renderLabelsAsText(cells: Element[]) {
+    for (const cell of cells) {
+        const { content, display, font } = getComputedStyle(cell, "::before");
+        if (content === "none") continue;
+        const label = document.createElement("span");
+        label.textContent = cell.getAttribute("data-label");
+        Object.assign(label.style, { display, font });
+        cell.prepend(label);
+    }
+}
+
+async function exposedRoles(page: Page) {
+    const session = await page.context().newCDPSession(page);
+    const { nodes } = await session.send("Accessibility.getFullAXTree");
+    return nodes.filter(({ ignored }) => !ignored).map(({ role }) => role?.value);
+}
+
 test("keeps Keycloak's English texts when English is selected", async ({ page }) => {
     await open(page, "page=login.ftl&locale=en");
 
@@ -60,6 +98,40 @@ for (const locale of ["de", "en"]) {
         await open(page, `page=login-verify-email.ftl&locale=${locale}`);
 
         await expect(page.locator("#kc-content-wrapper")).not.toContainText("@");
+    });
+}
+
+for (const table of recordTables) {
+    const query = `theme=account&page=${table}.ftl`;
+
+    for (const width of [320, 390, 630]) {
+        for (const locale of ["de", "en"]) {
+            test(`breaks no word in the ${table} table at ${width} px in ${locale}`, async ({
+                page
+            }) => {
+                await page.setViewportSize({ width, height: 844 });
+                await open(page, `${query}&locale=${locale}`);
+
+                const cells = page.locator("tbody td");
+                await cells.evaluateAll(renderLabelsAsText);
+                expect(await cells.evaluateAll(brokenWords)).toEqual([]);
+            });
+        }
+    }
+
+    test(`exposes the ${table} table to assistive technology at 320 px`, async ({
+        page
+    }) => {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await open(page, query);
+
+        const roles = await exposedRoles(page);
+        const rowCount = await page.locator("tbody tr").count();
+        const count = (role: string) => roles.filter(exposed => exposed === role).length;
+        expect(count("table")).toBe(1);
+        expect(count("row")).toBe(rowCount + 1);
+        expect(count("columnheader")).toBe(5);
+        expect(count("cell")).toBe(rowCount * 5);
     });
 }
 
